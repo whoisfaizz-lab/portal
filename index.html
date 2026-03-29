@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDCAT JUNOON BATCH | Examify.pk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #f0f4f8;
+            overflow-x: hidden;
+        }
+
+        .page-transition {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom scrollbar for modal */
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .modal-scroll::-webkit-scrollbar-track {
+            background: #f8fafc; 
+            border-radius: 10px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Login Screen Animations */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation: slideUpFade 0.5s ease-out 0.1s both; }
+        .stagger-2 { animation: slideUpFade 0.5s ease-out 0.2s both; }
+        .stagger-3 { animation: slideUpFade 0.5s ease-out 0.3s both; }
+        .stagger-4 { animation: slideUpFade 0.5s ease-out 0.4s both; }
+        
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float { animation: floatIcon 3s ease-in-out infinite; }
+
+        /* Slow Glitch Effect */
+        .glitch-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            pointer-events: none;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 rgba(37, 99, 235, 0.7);
+            clip-path: inset(0 0 100% 0);
+            animation: glitch-anim-1 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 2px 0 rgba(147, 51, 234, 0.7);
+            clip-path: inset(0 0 100% 0);
+            animation: glitch-anim-2 6s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0%, 90% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+            92% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 1px); }
+            94% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+            96% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 1px); }
+            98% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -1px); }
+            100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+        }
+        @keyframes glitch-anim-2 {
+            0%, 92% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+            94% { clip-path: inset(15% 0 60% 0); transform: translate(2px, -1px); }
+            96% { clip-path: inset(70% 0 20% 0); transform: translate(-2px, 1px); }
+            98% { clip-path: inset(40% 0 50% 0); transform: translate(2px, -1px); }
+            100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 transition-all">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center max-w-5xl">
+            <div class="text-2xl font-black text-blue-600 tracking-tighter flex items-center gap-2 cursor-pointer glitch-wrapper glitch-text" data-text="EXAMIFY.PK" onclick="location.reload()">
+                EXAMIFY.PK
+            </div>
+            <div id="userInfo" class="hidden items-center gap-4 bg-slate-50 px-2 py-1.5 rounded-full border border-slate-100 pr-4 shadow-sm">
+                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="text-left hidden sm:block">
+                    <p id="displayStudentName" class="text-sm font-black text-slate-700 leading-tight"></p>
+                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest" id="displayBatchName"></p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow container mx-auto p-4 md:p-6 flex items-center justify-center max-w-5xl">
+
+        <!-- 1. Batch Selection Section (Access Gate Style) -->
+        <section id="batchSection" class="w-full max-w-md page-transition">
+            <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200/50 p-10 text-center border border-slate-100">
+                <div class="cursor-default select-none">
+                    <h1 class="text-4xl font-extrabold text-blue-600 mb-1 tracking-tighter glitch-wrapper glitch-text" data-text="EXAMIFY.PK">EXAMIFY.PK</h1>
+                    <div class="h-1 w-12 bg-blue-600 mx-auto rounded-full mb-8"></div>
+                </div>
+                
+                <h2 class="text-sm font-bold text-slate-400 mb-6 uppercase tracking-widest">Select Your Program</h2>
+                
+                <button onclick="selectBatch('JUNOON BATCH 2026')" class="w-full bg-white border-2 border-slate-100 hover:border-blue-500 text-slate-700 hover:text-blue-600 py-4 px-5 rounded-2xl transform active:scale-95 transition-all text-lg flex items-center justify-between group shadow-sm hover:shadow-xl">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-slate-50 text-slate-400 w-12 h-12 rounded-xl flex items-center justify-center group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
+                            <i class="fa-solid fa-users text-xl"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-lg font-black tracking-tight">JUNOON BATCH</div>
+                            <div class="text-[10px] font-bold uppercase text-slate-400">Session 2026</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-300 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Login Section -->
+        <section id="loginSection" class="w-full max-w-md hidden page-transition">
+            <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200/50 p-10 text-center border border-slate-100 relative overflow-hidden">
+                
+                <!-- Decorative background blobs -->
+                <div class="absolute top-[-40px] right-[-40px] w-32 h-32 bg-blue-50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+                <div class="absolute bottom-[-40px] left-[-40px] w-32 h-32 bg-purple-50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+
+                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-6 animate-float relative z-10 shadow-inner border border-white">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                
+                <div class="stagger-1 relative z-10">
+                    <h2 class="text-lg font-black text-slate-700 uppercase tracking-widest mb-1" id="loginBatchLabel"></h2>
+                    <p class="text-xs font-bold text-slate-400 mb-8 uppercase tracking-widest">Student Authentication</p>
+                </div>
+
+                <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4 relative z-10">
+                    <input type="text" id="studentName" required 
+                           class="stagger-2 w-full px-6 py-4 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-blue-500 focus:bg-white focus:shadow-lg focus:shadow-blue-100/50 focus:outline-none text-center font-bold text-slate-700 transition-all duration-300 placeholder:font-semibold placeholder:text-slate-400" 
+                           placeholder="ENTER YOUR NAME">
+                    
+                    <input type="password" id="accessCode" required 
+                           class="stagger-3 w-full px-6 py-4 rounded-2xl bg-slate-50 border-2 border-transparent focus:border-blue-500 focus:bg-white focus:shadow-lg focus:shadow-blue-100/50 focus:outline-none text-center text-xl font-black uppercase tracking-[0.2em] transition-all duration-300 placeholder:font-semibold placeholder:text-slate-400 placeholder:text-base placeholder:tracking-normal" 
+                           placeholder="ACCESS CODE">
+
+                    <p id="error-msg" class="text-red-500 font-bold text-sm text-center hidden">Invalid Access Code! Please try again.</p>
+
+                    <div class="stagger-4 pt-2">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-4 rounded-2xl shadow-xl shadow-blue-200 transform hover:-translate-y-1 active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group">
+                            <span>ENTER PORTAL</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        
+                        <button type="button" onclick="goBackToBatch()" class="text-[10px] font-bold text-slate-400 hover:text-blue-600 uppercase tracking-widest mt-6 transition-colors w-full text-center">
+                            ← CHANGE BATCH
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. Dashboard Section -->
+        <section id="dashboardSection" class="w-full hidden page-transition items-start h-full pt-4 md:pt-8 pb-12">
+            <div class="w-full">
+                <div class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-black text-slate-800 tracking-tighter">Study Schedule</h1>
+                        <p class="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1">Select a day to view materials</p>
+                    </div>
+                </div>
+
+                <!-- Grid of Days -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Day 1 Card -->
+                    <div onclick="openDay(1)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 1</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-dna text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Biology</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Diagnostics</p>
+                    </div>
+
+                    <!-- Day 2 Card -->
+                    <div onclick="openDay(2)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 2</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-microscope text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Biology</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">2 Lectures + Notes</p>
+                    </div>
+
+                    <!-- Day 3 Card -->
+                    <div onclick="openDay(3)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-purple-50 text-purple-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 3</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-flask text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Chem & English</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Diagnostics</p>
+                    </div>
+
+                    <!-- Day 4 Card -->
+                    <div onclick="openDay(4)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-purple-50 text-purple-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 4</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-book-open text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Chem & English</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Lectures + Notes</p>
+                    </div>
+
+                    <!-- Day 5 Card -->
+                    <div onclick="openDay(5)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-orange-50 text-orange-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 5</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Physics & LR</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Diagnostics</p>
+                    </div>
+
+                    <!-- Day 6 Card -->
+                    <div onclick="openDay(6)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-orange-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-orange-50 text-orange-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 6</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-brain text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Physics & LR</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Lectures + Notes</p>
+                    </div>
+
+                    <!-- Day 7 Card (Off) -->
+                    <div onclick="openDay(7)" class="bg-slate-50 rounded-[2rem] shadow-sm border border-slate-200 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-md transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 7</span>
+                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover:bg-slate-600 group-hover:text-white text-slate-400 transition-colors border border-slate-100">
+                                <i class="fa-solid fa-mug-hot text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Rest Day</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Complete Backlogs</p>
+                    </div>
+
+                    <!-- Day 8 Card -->
+                    <div onclick="openDay(8)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 8</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-file-lines text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Unit Tests</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Bio, Chem, Eng</p>
+                    </div>
+
+                    <!-- Day 9 Card -->
+                    <div onclick="openDay(9)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 9</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-file-lines text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Unit Tests</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Phy, LR, Eng</p>
+                    </div>
+
+                    <!-- Day 10 Card -->
+                    <div onclick="openDay(10)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 10</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-comments text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Discussions</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Bio & Chem</p>
+                    </div>
+
+                    <!-- Day 11 Card -->
+                    <div onclick="openDay(11)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 11</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-comments text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Discussions</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Physics</p>
+                    </div>
+
+                    <!-- Day 12 Card -->
+                    <div onclick="openDay(12)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 12</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-file-lines text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Unit Tests</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Bio, Chem, Eng</p>
+                    </div>
+
+                    <!-- Day 13 Card -->
+                    <div onclick="openDay(13)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 13</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-file-lines text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Unit Tests</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Phy & LR</p>
+                    </div>
+
+                    <!-- Day 14 Card (Off) -->
+                    <div onclick="openDay(14)" class="bg-slate-50 rounded-[2rem] shadow-sm border border-slate-200 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-md transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 14</span>
+                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center group-hover:bg-slate-600 group-hover:text-white text-slate-400 transition-colors border border-slate-100">
+                                <i class="fa-solid fa-mug-hot text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Rest Day</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Relax & Recharge</p>
+                    </div>
+
+                    <!-- Day 15 Card -->
+                    <div onclick="openDay(15)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 15</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-comments text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Discussions</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Bio & Chem</p>
+                    </div>
+
+                    <!-- Day 16 Card -->
+                    <div onclick="openDay(16)" class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/40 border border-slate-100 p-8 cursor-pointer hover:-translate-y-2 hover:shadow-xl hover:shadow-amber-200 transition-all duration-300 group">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg">Day 16</span>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white text-slate-400 transition-colors">
+                                <i class="fa-solid fa-comments text-lg"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight">Discussions</h3>
+                        <p class="text-sm font-semibold text-slate-500 mt-1">Physics</p>
+                    </div>
+
+                    <!-- Upcoming Days -->
+                    <div class="bg-slate-100/50 rounded-[2rem] border-2 border-dashed border-slate-200 p-8 flex flex-col items-center justify-center opacity-70">
+                        <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 mb-3">
+                            <i class="fa-solid fa-lock text-sm"></i>
+                        </div>
+                        <p class="text-slate-500 font-bold text-sm tracking-tight">Upcoming Days...</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for Day Content -->
+    <div id="dayModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 md:p-6 transition-opacity">
+        <div class="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col transform scale-95 transition-transform duration-300" id="modalContentWrapper">
+            
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-6 md:px-8 border-b border-slate-100">
+                <h2 id="modalTitle" class="text-2xl font-black text-slate-800 tracking-tighter">Day X</h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 transition-all bg-slate-50 hover:bg-slate-200 rounded-full w-10 h-10 flex items-center justify-center active:scale-90">
+                    <i class="fa-solid fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div id="modalBody" class="p-6 md:p-8 overflow-y-auto modal-scroll flex-grow">
+                <!-- Content injected via JS -->
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="p-6 border-t border-slate-100 flex justify-end">
+                <button onclick="closeModal()" class="px-8 py-3 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 shadow-lg shadow-blue-200 transform active:scale-95 transition-all">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // List of valid access codes
+        const VALID_CODES = [
+            "JUNOON-0010", "JUNOON-0020", "JUNOON-0030", "JUNOON-0040", "JUNOON-0050",
+            "JUNOON-0060", "JUNOON-0070", "JUNOON-0080", "JUNOON-0090", "JUNOON-0100",
+            "JUNOON-0110", "JUNOON-0120", "JUNOON-0130", "JUNOON-0140", "JUNOON-0150"
+        ];
+
+        // State variables
+        let currentBatch = "";
+        let studentName = "";
+
+        // Content Database
+        const daysContent = {
+            1: {
+                title: "Day 1 - Diagnostics",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-dna text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: Biology</h3>
+                                <p class="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Chapter: Homeostasis</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg">Homeostasis Diagnostic</h4>
+                                <p class="text-slate-500 font-medium text-sm mt-1">Evaluate your baseline knowledge before starting.</p>
+                            </div>
+                            <a href="https://homeostasis-diagnostic.vercel.app/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-blue-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all whitespace-nowrap">
+                                START TEST <i class="fa-solid fa-external-link-alt text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                `
+            },
+            2: {
+                title: "Day 2 - Biology Lectures",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-microscope text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: Biology</h3>
+                                <p class="text-[10px] font-bold text-blue-600 uppercase tracking-widest">Chapter: Homeostasis</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
+                            <!-- Lecture 1 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Lecture 1</p>
+                                    <span class="text-[10px] font-bold bg-slate-100 text-slate-500 uppercase tracking-wider px-2 py-1 rounded-md">Part 1</span>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/VuQq-gd8A1w/hqdefault.jpg" alt="Lecture 1 Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/VuQq-gd8A1w" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Lecture 2 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Lecture 2</p>
+                                    <span class="text-[10px] font-bold bg-slate-100 text-slate-500 uppercase tracking-wider px-2 py-1 rounded-md">Part 2</span>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/oFTq4gYJZww/hqdefault.jpg" alt="Lecture 2 Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/oFTq4gYJZww" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructions Block -->
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-[2rem] p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-blue-100 text-7xl opacity-40"><i class="fa-solid fa-thumbtack"></i></div>
+                        <h4 class="font-black text-blue-600 text-lg flex items-center gap-2 mb-4 relative z-10 tracking-tight">
+                            📌 TODAY'S INSTRUCTIONS
+                        </h4>
+                        <ul class="space-y-3 relative z-10 font-medium">
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Watch both lectures carefully</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Read the relevant topic from your textbook</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Prepare clear and well-organized notes</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-blue-100 relative z-10">
+                            <p class="font-bold text-slate-600 text-sm">Stay consistent and keep pushing towards your goal! 🚀</p>
+                        </div>
+                    </div>
+                `
+            },
+            3: {
+                title: "Day 3 - Diagnostics",
+                html: `
+                    <!-- Chemistry Section -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-flask text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: Chemistry</h3>
+                                <p class="text-[10px] font-bold text-green-600 uppercase tracking-widest">Fundamentals Of Organic Chemistry</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg">Organic Chem Diagnostic</h4>
+                                <p class="text-slate-500 font-medium text-sm mt-1">Test your current knowledge.</p>
+                            </div>
+                            <a href="https://organicchemistry-diagnostic.vercel.app/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-green-200 hover:bg-green-700 active:scale-95 transition-all whitespace-nowrap">
+                                START TEST <i class="fa-solid fa-external-link-alt text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- English Section -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-book-open text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: English</h3>
+                                <p class="text-[10px] font-bold text-purple-600 uppercase tracking-widest">Chapter: Nouns</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg">Nouns Diagnostic</h4>
+                                <p class="text-slate-500 font-medium text-sm mt-1">Grammar assessment for Nouns.</p>
+                            </div>
+                            <a href="https://nouns-diagnostic.vercel.app/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-purple-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-purple-200 hover:bg-purple-700 active:scale-95 transition-all whitespace-nowrap">
+                                START TEST <i class="fa-solid fa-external-link-alt text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                `
+            },
+            4: {
+                title: "Day 4 - Lectures",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Chemistry Section -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-flask text-xl"></i></div>
+                                <div>
+                                    <h3 class="font-black text-lg text-slate-800 tracking-tight">Chemistry</h3>
+                                    <p class="text-[9px] font-bold text-green-600 uppercase tracking-widest">Fundamentals Of Org. Chem</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Lecture 1 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Lecture 1</p>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/vssDIDo_vTM/hqdefault.jpg" alt="Chemistry Lecture 1 Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/vssDIDo_vTM?si=LYq0jFHIweBhY1if" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- English Section -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-book-open text-xl"></i></div>
+                                <div>
+                                    <h3 class="font-black text-lg text-slate-800 tracking-tight">English</h3>
+                                    <p class="text-[9px] font-bold text-purple-600 uppercase tracking-widest">Chapter: Nouns</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Lecture 1 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Lecture 1</p>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/GBcfpvyB6dI/hqdefault.jpg" alt="English Lecture 1 Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/GBcfpvyB6dI" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructions Block -->
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-[2rem] p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-blue-100 text-7xl opacity-40"><i class="fa-solid fa-thumbtack"></i></div>
+                        <h4 class="font-black text-blue-600 text-lg flex items-center gap-2 mb-4 relative z-10 tracking-tight">
+                            📌 TODAY'S INSTRUCTIONS
+                        </h4>
+                        <ul class="space-y-3 relative z-10 font-medium grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Watch both lectures carefully</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Read the relevant topic from your textbook</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700 md:col-span-2">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Prepare clear and well-organized notes</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-blue-100 relative z-10">
+                            <p class="font-bold text-slate-600 text-sm">Stay consistent and keep pushing towards your goal! 🚀</p>
+                        </div>
+                    </div>
+                `
+            },
+            5: {
+                title: "Day 5 - Diagnostics",
+                html: `
+                    <!-- Physics Section -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-bolt text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: Physics</h3>
+                                <p class="text-[10px] font-bold text-orange-600 uppercase tracking-widest">Chapter: Electrostatics</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg">Electrostatics Diagnostic</h4>
+                                <p class="text-slate-500 font-medium text-sm mt-1">Test your current knowledge.</p>
+                            </div>
+                            <a href="https://electrostatics-diagnostic.vercel.app/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-orange-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-orange-200 hover:bg-orange-700 active:scale-95 transition-all whitespace-nowrap">
+                                START TEST <i class="fa-solid fa-external-link-alt text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Logical Reasoning Section -->
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-brain text-xl"></i></div>
+                            <div>
+                                <h3 class="font-black text-xl text-slate-800 tracking-tight">Subject: Logical Reasoning</h3>
+                                <p class="text-[10px] font-bold text-teal-600 uppercase tracking-widest">Chapter: Critical Thinking</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-5 bg-white rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg">Critical Thinking Diagnostic</h4>
+                                <p class="text-slate-500 font-medium text-sm mt-1">Assessment incoming.</p>
+                            </div>
+                            <a href="https://criticalthinking-diagnostic.vercel.app/" target="_blank" class="inline-flex items-center justify-center gap-2 bg-teal-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-teal-200 hover:bg-teal-700 active:scale-95 transition-all whitespace-nowrap">
+                                START TEST <i class="fa-solid fa-external-link-alt text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                `
+            },
+            6: {
+                title: "Day 6 - Lectures",
+                html: `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Physics Section -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-bolt text-xl"></i></div>
+                                <div>
+                                    <h3 class="font-black text-lg text-slate-800 tracking-tight">Physics</h3>
+                                    <p class="text-[9px] font-bold text-orange-600 uppercase tracking-widest">Electrostatics</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Lecture 1 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Lecture 1</p>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/Iul44POplZU/hqdefault.jpg" alt="Physics Lecture Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/Iul44POplZU" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logical Reasoning Section -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-brain text-xl"></i></div>
+                                <div>
+                                    <h3 class="font-black text-lg text-slate-800 tracking-tight">Logical Reasoning</h3>
+                                    <p class="text-[9px] font-bold text-teal-600 uppercase tracking-widest">Critical Thinking</p>
+                                </div>
+                            </div>
+                            
+                            <!-- LR Lecture 1 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Intro to Logical Reasoning</p>
+                                    <span class="text-[10px] font-bold bg-slate-100 text-slate-500 uppercase tracking-wider px-2 py-1 rounded-md">Lec 1</span>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/8eFNjtyPzNo/hqdefault.jpg" alt="Intro to LR Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/8eFNjtyPzNo" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- LR Lecture 2 Thumbnail Link -->
+                            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <p class="font-bold text-slate-700">Critical Thinking</p>
+                                    <span class="text-[10px] font-bold bg-slate-100 text-slate-500 uppercase tracking-wider px-2 py-1 rounded-md">Lec 2</span>
+                                </div>
+                                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                    <img src="https://img.youtube.com/vi/oFWLYSKBADE/hqdefault.jpg" alt="Critical Thinking Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                    <a href="https://youtu.be/oFWLYSKBADE" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                        <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                            <i class="fa-solid fa-play ml-1"></i>
+                                        </div>
+                                    </a>
+                                    <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                        WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Instructions Block -->
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-[2rem] p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 text-blue-100 text-7xl opacity-40"><i class="fa-solid fa-thumbtack"></i></div>
+                        <h4 class="font-black text-blue-600 text-lg flex items-center gap-2 mb-4 relative z-10 tracking-tight">
+                            📌 TODAY'S INSTRUCTIONS
+                        </h4>
+                        <ul class="space-y-3 relative z-10 font-medium grid grid-cols-1 md:grid-cols-2 gap-x-4">
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Watch lectures carefully</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Read the relevant topic from your textbook</span>
+                            </li>
+                            <li class="flex items-start gap-3 text-slate-700 md:col-span-2">
+                                <i class="fa-solid fa-check-circle text-blue-500 mt-0.5"></i>
+                                <span>Prepare clear and well-organized notes</span>
+                            </li>
+                        </ul>
+                    </div>
+                `
+            },
+            7: {
+                title: "Day 7 - Off Day",
+                html: `
+                    <div class="text-center py-10">
+                        <div class="w-24 h-24 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-mug-hot text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800 tracking-tight mb-2">It's a Rest Day!</h3>
+                        <p class="text-slate-500 font-medium max-w-md mx-auto">Use today to relax, recharge, and complete any backlogs from the previous days. Consistency is key, but so is rest!</p>
+                    </div>
+                `
+            },
+            8: {
+                title: "Day 8 - Unit Tests",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Today's Tests</h3>
+                        
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-dna text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Biology Test 1</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-flask text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Chemistry Test 1</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-book-open text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">English Test 1</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+                    </div>
+                `
+            },
+            9: {
+                title: "Day 9 - Unit Tests",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Today's Tests</h3>
+                        
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-bolt text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Physics Test 1</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-brain text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Critical Thinking Test 1</h4></div>
+                            </div>
+                            <a href="https://test-1-critical-thinking.vercel.app/" target="_blank" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-md active:scale-95 transition-all">START TEST <i class="fa-solid fa-external-link-alt ml-1"></i></a>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-book-open text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">English Test 2</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+                    </div>
+                `
+            },
+            10: {
+                title: "Day 10 - Discussions",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Test Discussions</h3>
+                        
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Biology Test 1</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/8TDqXsR_xLU/hqdefault.jpg" alt="Biology Test 1 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/8TDqXsR_xLU?si=D-dR4gedvllhPEK0" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Chemistry Test 1</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/e6mQWiaJY64/hqdefault.jpg" alt="Chemistry Test 1 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/e6mQWiaJY64?si=CudOSEi7AsrVIiBQ" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            11: {
+                title: "Day 11 - Discussions",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Test Discussions</h3>
+                        
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Physics Test 1</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/wbc0keYqGVc/hqdefault.jpg" alt="Physics Test 1 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/wbc0keYqGVc?si=1onIlgRVWOWvzVND" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            12: {
+                title: "Day 12 - Unit Tests",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Today's Tests</h3>
+                        
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-dna text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Biology Test 2</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-flask text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Chemistry Test 2</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-book-open text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">English Test 2</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+                    </div>
+                `
+            },
+            13: {
+                title: "Day 13 - Unit Tests",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Today's Tests</h3>
+                        
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-bolt text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Physics Test 2</h4></div>
+                            </div>
+                            <button disabled class="bg-slate-100 text-slate-400 font-bold px-5 py-2.5 rounded-xl text-sm"><i class="fa-solid fa-lock mr-1"></i> LINK SOON</button>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-brain text-xl"></i></div>
+                                <div><h4 class="font-bold text-slate-800">Critical Thinking Test 2</h4></div>
+                            </div>
+                            <a href="https://test-2-critical-thinking.vercel.app/" target="_blank" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-md active:scale-95 transition-all">START TEST <i class="fa-solid fa-external-link-alt ml-1"></i></a>
+                        </div>
+                    </div>
+                `
+            },
+            14: {
+                title: "Day 14 - Off Day",
+                html: `
+                    <div class="text-center py-10">
+                        <div class="w-24 h-24 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-6">
+                            <i class="fa-solid fa-mug-hot text-4xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-800 tracking-tight mb-2">It's a Rest Day!</h3>
+                        <p class="text-slate-500 font-medium max-w-md mx-auto">Take a break. Get some fresh air, review what you've learned, and get ready for the discussions ahead!</p>
+                    </div>
+                `
+            },
+            15: {
+                title: "Day 15 - Discussions",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Test Discussions</h3>
+                        
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-6">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Biology Test 2</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/ebGB-e4LHOM/hqdefault.jpg" alt="Biology Test 2 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/ebGB-e4LHOM?si=ngW9qpfJJso_at0l" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Chemistry Test 2</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/TLQWbwuVtE0/hqdefault.jpg" alt="Chemistry Test 2 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/TLQWbwuVtE0?si=C9zfps-1_GRTv-ZD" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            16: {
+                title: "Day 16 - Discussions",
+                html: `
+                    <div class="bg-slate-50 border border-slate-100 rounded-[2rem] p-6 mb-6">
+                        <h3 class="font-black text-xl text-slate-800 tracking-tight mb-5">Test Discussions</h3>
+                        
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center"><i class="fa-solid fa-comments text-xl"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Physics Test 2</h4>
+                                    <p class="text-xs font-semibold text-slate-400 uppercase mt-1">Discussion Session</p>
+                                </div>
+                            </div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-900 group shadow-inner">
+                                <img src="https://img.youtube.com/vi/rlMOM2m5-dA/hqdefault.jpg" alt="Physics Test 2 Discussion Thumbnail" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                                <a href="https://youtu.be/rlMOM2m5-dA?si=vTVYXBrqwdlR2sV8" target="_blank" class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-16 h-16 bg-red-600/90 hover:bg-red-600 rounded-full flex items-center justify-center text-white text-2xl shadow-xl transform group-hover:scale-110 transition-all duration-300 backdrop-blur-sm">
+                                        <i class="fa-solid fa-play ml-1"></i>
+                                    </div>
+                                </a>
+                                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-md">
+                                    WATCH ON YOUTUBE <i class="fa-solid fa-external-link-alt ml-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Navigation Functions
+        function selectBatch(batchName) {
+            currentBatch = batchName;
+            document.getElementById('loginBatchLabel').textContent = batchName;
+            
+            // Hide Batch section, Show Login section
+            document.getElementById('batchSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            
+            // Focus on input
+            setTimeout(() => document.getElementById('studentName').focus(), 100);
+        }
+
+        function goBackToBatch() {
+            currentBatch = "";
+            document.getElementById('loginForm').reset();
+            document.getElementById('error-msg').classList.add('hidden'); // Hide error message
+            
+            // Show Batch section, Hide Login section
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('batchSection').classList.remove('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent form submission
+            
+            // Get data
+            const nameInput = document.getElementById('studentName').value.trim();
+            const codeInput = document.getElementById('accessCode').value.trim().toUpperCase(); // Convert code to uppercase
+            
+            if (nameInput && codeInput) {
+                // Check if access code is valid
+                if (VALID_CODES.includes(codeInput)) {
+                    studentName = nameInput;
+                    
+                    // Update UI Header
+                    document.getElementById('displayStudentName').textContent = studentName;
+                    document.getElementById('displayBatchName').textContent = currentBatch;
+                    document.getElementById('userInfo').classList.remove('hidden');
+                    document.getElementById('userInfo').classList.add('flex');
+
+                    document.getElementById('error-msg').classList.add('hidden'); // Hide error on success
+
+                    // Hide login, show dashboard
+                    document.getElementById('loginSection').classList.add('hidden');
+                    document.getElementById('dashboardSection').classList.remove('hidden');
+                    document.getElementById('dashboardSection').classList.add('flex');
+                } else {
+                    // Show error message on invalid code
+                    const err = document.getElementById('error-msg');
+                    err.classList.remove('hidden');
+                    setTimeout(() => err.classList.add('hidden'), 3000);
+                }
+            }
+        }
+
+        // Modal Functions
+        function openDay(dayNumber) {
+            const data = daysContent[dayNumber];
+            if(!data) return;
+
+            // Set content
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBody').innerHTML = data.html;
+
+            // Show modal
+            const modal = document.getElementById('dayModal');
+            const wrapper = document.getElementById('modalContentWrapper');
+            
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating scale
+            setTimeout(() => {
+                wrapper.classList.remove('scale-95');
+                wrapper.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('dayModal');
+            const wrapper = document.getElementById('modalContentWrapper');
+            
+            // Animate out
+            wrapper.classList.remove('scale-100');
+            wrapper.classList.add('scale-95');
+            
+            // Stop videos playing in background by clearing html
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('modalBody').innerHTML = ''; 
+            }, 300); // Wait for transition
+        }
+
+        // Close modal if clicking outside the wrapper
+        document.getElementById('dayModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
